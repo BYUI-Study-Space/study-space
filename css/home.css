@@ -117,7 +117,7 @@ fieldset:disabled button {
 }
 
 .location-card dl {
-  margin-bottom: 0;
+  margin-bottom: 0.5rem;
 }
 
 .location-card dt {

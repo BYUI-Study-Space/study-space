@@ -1,4 +1,5 @@
 import { ApiError, getSession } from "./api.js";
+import { formatDate, formatDuration, showSession } from "./session-dialog.js";
 import {
   STORAGE_KEY,
   getSavedSessionIds,
@@ -19,14 +20,6 @@ function addDetail(details, label, value) {
   details.append(term, description);
 }
 
-function formatDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? "")) return value || "Not provided";
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    weekday: "long", year: "numeric", month: "long", day: "numeric"
-  });
-}
-
 function buildCard(id, result) {
   const card = document.createElement("article");
   card.className = "saved-session-card";
@@ -41,9 +34,16 @@ function buildCard(id, result) {
     addDetail(details, "Date", formatDate(session.date));
     addDetail(details, "Time", session.start_time && session.end_time
       ? `${session.start_time}–${session.end_time}` : session.start_time);
-    addDetail(details, "Duration", session.duration_minutes
-      ? `${session.duration_minutes} minutes` : null);
+    addDetail(details, "Duration", formatDuration(session.duration_minutes));
     card.append(title, details);
+
+    // Opens on this page, so another session can be viewed right after.
+    const view = document.createElement("button");
+    view.type = "button";
+    view.textContent = "View Session";
+    view.setAttribute("aria-label", `View Session: ${title.textContent}, ${formatDate(session.date)}`);
+    view.addEventListener("click", () => showSession(session));
+    actions.append(view);
   } else {
     title.textContent = "Saved session unavailable";
     const message = document.createElement("p");
@@ -52,12 +52,6 @@ function buildCard(id, result) {
       : "The session service could not be reached. Your saved reference is still here; try again later.";
     card.append(title, message);
   }
-
-  const view = document.createElement("a");
-  view.className = "button-link";
-  view.href = `session-planner.html?session=${encodeURIComponent(id)}`;
-  view.textContent = "View Session";
-  view.setAttribute("aria-label", `View session ${id}: ${title.textContent}`);
 
   const remove = document.createElement("button");
   remove.type = "button";
@@ -77,7 +71,7 @@ function buildCard(id, result) {
     await renderSavedSessions("Session removed from this browser's list. It was not cancelled. ");
   });
 
-  actions.append(view, remove);
+  actions.append(remove);
   card.append(actions);
   return card;
 }

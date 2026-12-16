@@ -12,9 +12,13 @@ const libraryHours =
   "Sat: 9:00 a.m.–9:00 p.m.; Sun: closed. " +
   "Tuesday devotional closure: 11:25 a.m.–12:25 p.m.";
 
+// Each id matches the location in the API, so a card can link to the
+// Session Planner with that location already selected.
 const locations = [
   {
+    id: 6,
     name: "Gardens Picnic Tables",
+    sessionTimes: "8:00 a.m.–8:00 p.m.",
     type: "outdoor",
     description: "An outdoor setting for studying.",
     location: "Thomas E. Ricks Horticulture Gardens, BYU–Idaho",
@@ -24,9 +28,11 @@ const locations = [
     hours: "Public gardens; specific opening hours not published."
   },
   {
+    id: 4,
     name: "Hinckley Study Lounge",
+    sessionTimes: "8:00 a.m.–9:00 p.m.",
     type: "lounge",
-    description: "An indoor space for individual study.",
+    description: "An indoor lounge for individual or group study.",
     location: "Gordon B. Hinckley Building, BYU–Idaho",
     wifi: true,
     groupFriendly: true,
@@ -36,7 +42,9 @@ const locations = [
       "(General academic-building hours; lounge access may vary.)"
   },
   {
+    id: 2,
     name: "Library Group Rooms",
+    sessionTimes: "7:00 a.m.–11:00 p.m.",
     type: "library",
     description: "Study rooms for working with classmates.",
     location: "David O. McKay Library, BYU–Idaho",
@@ -48,7 +56,9 @@ const locations = [
       " Group-room availability depends on reservations."
   },
   {
+    id: 1,
     name: "Library Quiet Floor",
+    sessionTimes: "7:00 a.m.–11:00 p.m.",
     type: "library",
     description: "A quiet setting for focused, individual study.",
     location: "David O. McKay Library, BYU–Idaho",
@@ -58,7 +68,9 @@ const locations = [
     hours: libraryHours
   },
   {
+    id: 3,
     name: "Manwaring Commons",
+    sessionTimes: "7:00 a.m.–10:00 p.m.",
     type: "commons",
     description: "A shared campus setting for studying.",
     location: "Hyrum Manwaring Student Center, BYU–Idaho",
@@ -70,7 +82,9 @@ const locations = [
       "(Building hours; individual areas may vary.)"
   },
   {
+    id: 5,
     name: "Math Study Center",
+    sessionTimes: "8:00 a.m.–8:00 p.m.",
     type: "center",
     description: "Drop-in math help and tutoring.",
     location: "McKay Library, Room 170, BYU–Idaho",
@@ -130,7 +144,7 @@ function displayLocations(filteredLocations) {
         ? "Yes — campus Wi-Fi"
         : location.wifi === false
           ? "No"
-          : "Coverage not confirmed";
+          : "Not confirmed";
 
     addDetail(details, "Location", location.location);
     addDetail(details, "Wi-Fi", wifiText);
@@ -138,8 +152,16 @@ function displayLocations(filteredLocations) {
       location.groupFriendly ? "Group-friendly" : "Individual study only");
     addDetail(details, "Noise level", noiseLabels[location.noise]);
     addDetail(details, "Hours", location.hours);
+    addDetail(details, "Sessions can be planned",
+      `${location.sessionTimes}, within the hours above`);
 
-    card.append(heading, introduction, details);
+    const plan = document.createElement("a");
+    plan.className = "button-link";
+    plan.href = `session-planner.html?location=${location.id}#session-form`;
+    plan.textContent = "Plan a session using this location";
+    plan.setAttribute("aria-label", `${plan.textContent}: ${location.name}`);
+
+    card.append(heading, introduction, details, plan);
     locationList.appendChild(card);
   });
 

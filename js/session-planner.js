@@ -1,4 +1,6 @@
 import { ApiError, createSession, getLocations, getSession } from "./api.js";
+import { hoursOn } from "./campus-hours.js";
+import { closeSession, formatDate, showSession } from "./session-dialog.js";
 import { rememberSession } from "./session-storage.js";
 
 const form = document.querySelector("#session-form");
@@ -11,10 +13,6 @@ const groupSizeField = document.querySelector("#group-size-field");
 const groupSizeInput = document.querySelector("#group-size");
 const submitButton = form.querySelector(".submit-button");
 const formStatus = document.querySelector("#form-status");
-const confirmation = document.querySelector("#confirmation");
-const confirmationHeading = document.querySelector("#confirmation-heading");
-const confirmationSummary = document.querySelector("#confirmation-summary");
-const confirmationClose = document.querySelector("#confirmation-close");
 const locationFilters = document.querySelector("#location-filters");
 const filterWifi = document.querySelector("#filter-wifi");
 const filterGroup = document.querySelector("#filter-group");
@@ -35,16 +33,6 @@ function todayISO() {
 function toMinutes(time) {
   const [hours, minutes] = time.split(":").map(Number);
   return hours * 60 + minutes;
-}
-
-function formatDate(isoDate) {
-  const [year, month, day] = isoDate.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 function selectedLocation() {
@@ -71,11 +59,23 @@ async function loadLocations() {
     }
     locationFilters.disabled = false;
     applyLocationFilters();
+    selectLocationFromUrl();
   } catch {
     locationSelect.replaceChildren(new Option("Locations unavailable", ""));
     submitButton.disabled = true;
     setStatus("We couldn't load study locations. Please try again later.", true);
   }
+}
+
+// Preselects the location named in the URL (?location=<id>), which the
+// location cards on the home page link to.
+function selectLocationFromUrl() {
+  const id = Number(new URLSearchParams(window.location.search).get("location"));
+  if (!locationsById.has(id)) return;
+
+  locationSelect.value = id;
+  // Updates the hours and the session preview too.
+  locationSelect.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
 // Rebuilds the location list from the filters, keeping the current
@@ -123,9 +123,11 @@ function updateLocationDetails() {
   const groupInfo = location.group_friendly
     ? `groups up to ${location.capacity}`
     : "individual study only";
-  const wifiInfo = location.has_wifi ? "Wi-Fi" : "no Wi-Fi";
+  const wifiInfo = location.has_wifi ? "Wi-Fi" : "Wi-Fi not confirmed";
+  const hours = hoursOn(location, dateInput.value);
+  const hoursInfo = hours ? `Open ${hours.open}–${hours.close}` : "Closed on this date";
   locationHours.textContent =
-    `Open ${location.open_time}–${location.close_time} · ${groupInfo} · ` +
+    `${hoursInfo} · ${groupInfo} · ` +
     `${wifiInfo} · ${location.noise_level} noise`;
 
   groupRadio.disabled = !location.group_friendly;
@@ -186,21 +188,24 @@ function validateForm() {
     }
   }
 
-  // Check the schedule against the location's hours, like the API does.
+  // Check the schedule against the location's hours on that day.
   const location = selectedLocation();
   const { date, start_time: startTime } = form.elements;
-  if (location && startTime.value && !errors.start_time) {
+  const hours = location && hoursOn(location, date.value);
+  if (location && !hours) {
+    errors.date ??= "This location is closed on that day. Please choose another date.";
+  } else if (location && startTime.value && !errors.start_time) {
     const start = toMinutes(startTime.value);
     const duration = Number(durationSelect.value);
 
     if (date.value === todayISO() && start < toMinutes(new Date().toTimeString().slice(0, 5))) {
       errors.start_time = "Start time cannot be in the past.";
     } else if (
-      start < toMinutes(location.open_time) ||
-      (duration && start + duration > toMinutes(location.close_time))
+      start < toMinutes(hours.open) ||
+      (duration && start + duration > toMinutes(hours.close))
     ) {
       errors.start_time =
-        `Session must fit within opening hours (${location.open_time}–${location.close_time}).`;
+        `Session must fit within opening hours (${hours.open}–${hours.close}).`;
     }
   }
 
@@ -284,66 +289,20 @@ function buildSession() {
   return session;
 }
 
-function showConfirmation(session) {
-  const durationLabel =
-    durationSelect.querySelector(`option[value="${session.duration_minutes}"]`)?.textContent ??
-    `${session.duration_minutes} minutes`;
-
-  const rows = [
-    ["Name", session.student_name],
-    ["Location", session.location_name],
-    ["Date", formatDate(session.date)],
-    ["Time", `${session.start_time}–${session.end_time}`],
-    ["Duration", durationLabel],
-    [
-      "Type",
-      session.session_type === "group" ? `Group of ${session.group_size}` : "Individual",
-    ],
-    ["Notes", session.notes || "None"],
-  ];
-
-  confirmationSummary.replaceChildren(
-    ...rows.flatMap(([term, value]) => {
-      const dt = document.createElement("dt");
-      const dd = document.createElement("dd");
-      dt.textContent = term;
-      dd.textContent = value;
-      return [dt, dd];
-    })
-  );
-
-  openConfirmation();
-}
-
-// The confirmation is a modal dialog so it can't be missed at the
-// bottom of the page. Escape, Close, or a backdrop click close it.
-function openConfirmation() {
-  if (!confirmation.open) {
-    confirmation.showModal();
-  }
-  confirmationHeading.focus();
-}
-
-function closeConfirmation() {
-  if (confirmation.open) {
-    confirmation.close();
-  }
-}
-
 // Shows the session named in the URL (?session=<id>), so a confirmation
 // can be reloaded or shared after the form is submitted.
 async function showSessionFromUrl() {
   const sessionId = new URLSearchParams(window.location.search).get("session");
 
   if (!sessionId) {
-    closeConfirmation();
+    closeSession();
     return;
   }
 
   try {
-    showConfirmation(await getSession(sessionId));
+    showSession(await getSession(sessionId));
   } catch (error) {
-    closeConfirmation();
+    closeSession();
     setStatus(
       error instanceof ApiError && error.status === 404
         ? "We couldn't find that study session."
@@ -381,7 +340,7 @@ async function handleSubmit(event) {
     }
     setStatus(savedMessage);
     history.pushState(null, "", `?session=${encodeURIComponent(session.id)}`);
-    showConfirmation(session);
+    showSession(session);
   } catch (error) {
     if (error instanceof ApiError && Object.keys(error.fields).length > 0) {
       showErrors(error.fields);
@@ -399,6 +358,7 @@ async function handleSubmit(event) {
 dateInput.min = todayISO();
 
 locationSelect.addEventListener("change", updateLocationDetails);
+dateInput.addEventListener("change", updateLocationDetails);
 form.addEventListener("change", (event) => {
   if (event.target.name === "session_type") {
     updateSessionType();
@@ -411,14 +371,6 @@ form.addEventListener("input", (event) => {
 });
 form.addEventListener("submit", handleSubmit);
 window.addEventListener("popstate", showSessionFromUrl);
-
-confirmationClose.addEventListener("click", closeConfirmation);
-confirmation.addEventListener("click", (event) => {
-  // The dialog itself is only the target when the backdrop is clicked.
-  if (event.target === confirmation) {
-    closeConfirmation();
-  }
-});
 
 for (const filter of [filterWifi, filterGroup, filterNoise]) {
   filter.addEventListener("change", applyLocationFilters);
@@ -513,10 +465,11 @@ showSessionFromUrl();
   clearButton.addEventListener("click", () => {
     form.reset();
     clearErrors();
-    closeConfirmation();
+    closeSession();
 
     const pageUrl = new URL(window.location.href);
     pageUrl.searchParams.delete("session");
+    pageUrl.searchParams.delete("location");
     history.replaceState(null, "", pageUrl);
 
     setStatus("Form cleared.");
