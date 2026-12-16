@@ -5,6 +5,7 @@ import { rememberSession } from "./session-storage.js";
 
 const form = document.querySelector("#session-form");
 const locationSelect = document.querySelector("#location");
+const locationRetry = document.querySelector("#location-retry");
 const locationHours = document.querySelector("#location-hours");
 const dateInput = document.querySelector("#date");
 const durationSelect = document.querySelector("#duration");
@@ -63,8 +64,22 @@ async function loadLocations() {
   } catch {
     locationSelect.replaceChildren(new Option("Locations unavailable", ""));
     submitButton.disabled = true;
-    setStatus("We couldn't load study locations. Please try again later.", true);
+    document.querySelector("#location_id-error").textContent =
+      "We couldn't load study locations.";
+    locationRetry.hidden = false;
+    setStatus("We couldn't load study locations. Use the Retry button to try again.", true);
   }
+}
+
+function retryLocations() {
+  clearFieldError("location_id");
+  setStatus("");
+  locationSelect.replaceChildren(new Option("Loading locations…", ""));
+  submitButton.disabled = false;
+  // Move focus first, because hiding the focused button would lose it.
+  locationSelect.focus();
+  locationRetry.hidden = true;
+  loadLocations();
 }
 
 // Preselects the location named in the URL (?location=<id>), which the
@@ -358,6 +373,7 @@ async function handleSubmit(event) {
 dateInput.min = todayISO();
 
 locationSelect.addEventListener("change", updateLocationDetails);
+locationRetry.addEventListener("click", retryLocations);
 dateInput.addEventListener("change", updateLocationDetails);
 form.addEventListener("change", (event) => {
   if (event.target.name === "session_type") {

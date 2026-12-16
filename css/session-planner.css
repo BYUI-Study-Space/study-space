@@ -53,6 +53,10 @@ textarea {
   box-shadow: 0 0 0 1px #b3261e;
 }
 
+.retry-button {
+  margin-top: 0.5rem;
+}
+
 /* Session type */
 
 .radio-group {

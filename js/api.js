@@ -8,6 +8,9 @@ export const API_BASE_URL = LOCAL_HOSTS.includes(window.location.hostname)
   ? "http://localhost:3000/api"
   : PRODUCTION_API_URL;
 
+// GET requests give up after this long, so a page never waits forever.
+const GET_TIMEOUT_MS = 10000;
+
 // ApiError carries the API's error message and, for validation errors,
 // a `fields` object keyed by input name.
 export class ApiError extends Error {
@@ -19,8 +22,12 @@ export class ApiError extends Error {
   }
 }
 
+// Only GET requests time out: a POST may already have been saved, and
+// retrying it could create a duplicate session.
 async function request(path, options = {}) {
+  const isGet = (options.method ?? "GET") === "GET";
   const response = await fetch(`${API_BASE_URL}${path}`, {
+    ...(isGet && { signal: AbortSignal.timeout(GET_TIMEOUT_MS) }),
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
   });
