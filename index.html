@@ -1,23 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>StudySpace | Find Your Study Spot</title>
 
-  <meta
-    name="description"
-    content="Find comfortable study locations, explore Wi-Fi availability and hours, and plan individual or group study sessions."
-  >
+  <meta name="description"
+    content="Find comfortable study locations, explore Wi-Fi availability and hours, and plan individual or group study sessions.">
   <meta name="author" content="April Ferris and Sebastian Lopez">
   <meta name="theme-color" content="#183b35">
 
   <meta property="og:title" content="StudySpace | Find Your Study Spot">
-  <meta
-    property="og:description"
-    content="Find a comfortable place to study and plan your next session."
-  >
+  <meta property="og:description" content="Find a comfortable place to study and plan your next session.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StudySpace">
 
@@ -37,13 +33,7 @@
       <a class="logo" href="index.html">StudySpace</a>
 
       <nav aria-label="Main navigation">
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="main-navigation"
-          hidden
-        >
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>
           Menu
         </button>
 
@@ -53,16 +43,11 @@
           </li>
 
           <li class="nav-photo">
-            <img
-              src="images/Study.png"
-              alt="Study Space"
-              width="120"
-              height="70"
-            >
+            <img src="images/Study.png" alt="Study Space" width="120" height="70">
           </li>
 
           <li>
-            <a href="session-planner.html">Session</a>
+            <a href="session-planner.html">Plan Session</a>
           </li>
         </ul>
       </nav>
@@ -79,16 +64,10 @@
           </p>
         </div>
 
-        <img
-          class="hero-image"
-          src="images/main-960.webp"
+        <img class="hero-image" src="images/main-960.webp"
           srcset="images/main-480.webp 480w, images/main-640.webp 640w, images/main-960.webp 960w"
-          sizes="(min-width: 60rem) 460px, calc(100vw - 4.5rem)"
-          fetchpriority="high"
-          alt="Group Study Sessions available with Study Space"
-          width="600"
-          height="400"
-        >
+          sizes="(min-width: 60rem) 460px, calc(100vw - 4.5rem)" fetchpriority="high"
+          alt="Group Study Sessions available with Study Space" width="600" height="400">
       </section>
 
       <div class="home-panels">
@@ -105,32 +84,22 @@
           </a>
 
           <!-- Saved session details will be added by JavaScript. -->
-          <section
-            class="saved-sessions"
-            aria-labelledby="saved-sessions-heading"
-          >
-            <h3 id="saved-sessions-heading">Your Saved Sessions</h3>
+          <section class="saved-sessions" aria-labelledby="saved-sessions-heading">
+            <h2 id="saved-sessions-heading">Your Saved Sessions</h2>
 
             <p>
               View sessions saved in this browser.
               Removing a session from this list does not cancel it.
             </p>
 
-            <p
-              id="saved-sessions-status"
-              role="status"
-              aria-live="polite"
-            ></p>
+            <p id="saved-sessions-status" role="status" aria-live="polite"></p>
 
             <p id="saved-sessions-empty" hidden>
               You haven’t saved any study sessions yet.
               Select Plan a Study Session to get started.
             </p>
 
-            <div
-              id="saved-sessions-list"
-              class="saved-sessions-list"
-            ></div>
+            <div id="saved-sessions-list" class="saved-sessions-list"></div>
 
             <noscript>
               <p>Enable JavaScript to view your saved sessions.</p>
@@ -159,23 +128,13 @@
               </select>
 
               <div class="checkbox-group">
-                <input
-                  type="checkbox"
-                  id="wifi-only"
-                  name="wifi-only"
-                  value="yes"
-                >
+                <input type="checkbox" id="wifi-only" name="wifi-only" value="yes">
 
                 <label for="wifi-only">Wi-Fi available</label>
               </div>
 
               <div class="checkbox-group">
-                <input
-                  type="checkbox"
-                  id="group-only"
-                  name="group-only"
-                  value="yes"
-                >
+                <input type="checkbox" id="group-only" name="group-only" value="yes">
 
                 <label for="group-only">Group-friendly</label>
               </div>
@@ -246,11 +205,7 @@
         </section>
       </div>
 
-      <dialog
-        id="confirmation"
-        class="confirmation"
-        aria-labelledby="confirmation-heading"
-      >
+      <dialog id="confirmation" class="confirmation" aria-labelledby="confirmation-heading">
         <div class="confirmation-content">
           <h2 id="confirmation-heading" tabindex="-1">Session Details</h2>
 
@@ -265,14 +220,7 @@
 
     <footer class="site-footer">
       <div class="footer-identity">
-        <img
-          class="footer-logo"
-          src="images/sp-logo-120.webp"
-            loading="lazy"
-          alt=""
-          width="60"
-          height="60"
-        >
+        <img class="footer-logo" src="images/sp-logo-120.webp" loading="lazy" alt="" width="60" height="60">
 
         <div class="footer-info">
           <p>StudySpace | WDD 231 Team Project</p>
@@ -296,4 +244,5 @@
     </footer>
   </div>
 </body>
+
 </html>

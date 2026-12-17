@@ -49,6 +49,7 @@ function setStatus(message, isError = false) {
   formStatus.classList.toggle("is-error", isError);
 }
 
+
 /* Locations */
 
 async function loadLocations() {
@@ -162,6 +163,7 @@ function updateSessionType() {
     clearFieldError("group_size");
   }
 }
+
 
 /* Validation messages */
 
@@ -283,6 +285,7 @@ function showErrors(errors) {
   firstInvalid?.focus();
 }
 
+
 /* Submit and confirmation */
 
 function buildSession() {
@@ -369,6 +372,7 @@ async function handleSubmit(event) {
   }
 }
 
+
 //Counter, Preview, and Clear Form//
 dateInput.min = todayISO();
 
@@ -429,17 +433,25 @@ showSessionFromUrl();
 
     const locationText = locationSelect.value
       ? selectedOption.textContent
-      : "Choose a location";
+      : "";
 
     const dateText = form.elements.date.value
       ? formatDate(form.elements.date.value)
-      : "Choose a date";
+      : "";
 
-    const timeText = form.elements.start_time.value || "Choose a time";
+    const startTime = form.elements.start_time.value;
+
+    const timeText = startTime
+      ? new Date(`2000-01-01T${startTime}`).toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      })
+      : "";
 
     const durationText = durationSelect.value
       ? durationSelect.selectedOptions[0].textContent
-      : "Choose a duration";
+      : "";
 
     const typeText = isGroupSession()
       ? `Group — ${groupSizeInput.value || "enter group size"}`
@@ -475,7 +487,7 @@ showSessionFromUrl();
   clearButton.className = "clear-form-button";
   clearButton.textContent = "Clear Form";
 
-    submitButton.before(clearButton);
+  submitButton.before(clearButton);
 
 
   clearButton.addEventListener("click", () => {

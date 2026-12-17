@@ -58,6 +58,12 @@ function buildCard(id, result) {
   remove.textContent = "Remove from List";
   remove.setAttribute("aria-label", `Remove session ${id} from this browser's list`);
   remove.addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      "Remove this session from your saved list? This will not cancel the session."
+    );
+
+    if (!confirmed) return;
+
     try {
       forgetSession(id);
     } catch {

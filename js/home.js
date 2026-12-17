@@ -158,7 +158,7 @@ function displayLocations(filteredLocations) {
     const plan = document.createElement("a");
     plan.className = "button-link";
     plan.href = `session-planner.html?location=${location.id}#session-form`;
-    plan.textContent = "Plan a session using this location";
+    plan.textContent = "Use This Location";
     plan.setAttribute("aria-label", `${plan.textContent}: ${location.name}`);
 
     card.append(heading, introduction, details, plan);

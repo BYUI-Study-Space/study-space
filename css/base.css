@@ -10,6 +10,7 @@
   --border: #a0aaa4;
 }
 
+
 /* Basic page styles */
 
 * {
@@ -58,6 +59,7 @@ img {
   display: none !important;
 }
 
+
 /* Keyboard accessibility */
 
 .skip-link {
@@ -82,6 +84,7 @@ textarea:focus-visible {
   outline: 3px solid #005fcc;
   outline-offset: 4px;
 }
+
 
 /* Header */
 
@@ -113,13 +116,14 @@ textarea:focus-visible {
   border-radius: 4px;
 }
 
+
 /* Rounded ends without clipping keyboard focus outlines */
 
-.nav-links > li:first-child > a {
+.nav-links>li:first-child>a {
   border-radius: 3px 0 0 3px;
 }
 
-.nav-links > li:last-child > a {
+.nav-links>li:last-child>a {
   border-radius: 0 3px 3px 0;
 }
 
@@ -131,7 +135,7 @@ textarea:focus-visible {
   min-width: 0;
 }
 
-.nav-links li + li {
+.nav-links li+li {
   border-left: 1px solid var(--border);
 }
 
@@ -165,7 +169,14 @@ textarea:focus-visible {
   background-color: var(--accent);
 }
 
+
 /* Mobile dropdown navigation */
+
+@media (width < 60rem) {
+  .nav-links .nav-photo {
+    display: none;
+  }
+}
 
 /* Navigation remains visible if JavaScript is unavailable. */
 
@@ -191,11 +202,11 @@ textarea:focus-visible {
   flex-direction: column;
 }
 
-.site-header nav.navigation-ready
-.menu-toggle[aria-expanded="true"] + .nav-links {
+.site-header nav.navigation-ready .menu-toggle[aria-expanded="true"]+.nav-links {
   display: flex;
   animation: menu-drop 0.25s ease-out;
 }
+
 
 /* CSS animation: the small-screen menu slides down when opened */
 
@@ -211,20 +222,19 @@ textarea:focus-visible {
   }
 }
 
-.site-header nav.navigation-ready .nav-links li + li {
+.site-header nav.navigation-ready .nav-links li+li {
   border-left: 0;
   border-top: 1px solid var(--border);
 }
 
-.site-header nav.navigation-ready
-.nav-links > li:first-child > a {
+.site-header nav.navigation-ready .nav-links>li:first-child>a {
   border-radius: 3px 3px 0 0;
 }
 
-.site-header nav.navigation-ready
-.nav-links > li:last-child > a {
+.site-header nav.navigation-ready .nav-links>li:last-child>a {
   border-radius: 0 0 3px 3px;
 }
+
 
 /* Welcome row */
 
@@ -262,6 +272,7 @@ textarea:focus-visible {
   background-color: var(--accent);
 }
 
+
 /* Panels */
 
 .panel {
@@ -279,6 +290,7 @@ textarea:focus-visible {
   color: var(--primary);
   background-color: var(--accent);
 }
+
 
 /* Buttons and button links */
 
@@ -302,6 +314,7 @@ button {
 button:not(:disabled):hover {
   background-color: var(--primary-hover);
 }
+
 
 /* Forms */
 
@@ -335,6 +348,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
   background-color: white;
 }
 
+
 /* Checkboxes (location filters on both pages) */
 
 .checkbox-group {
@@ -353,6 +367,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
   width: 1.15rem;
   height: 1.15rem;
 }
+
 
 /* Session details and confirmation (modal dialog) */
 
@@ -418,6 +433,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
   margin-top: 1rem;
 }
 
+
 /* CSS animation: the dialog rises in while the backdrop fades in */
 
 .confirmation[open] {
@@ -450,9 +466,11 @@ input:not([type="checkbox"]):not([type="radio"]) {
   }
 }
 
+
 /* Respect reduced-motion preferences for every animation */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after,
@@ -460,6 +478,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
     animation: none !important;
   }
 }
+
 
 /* Footer */
 
@@ -519,6 +538,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
   text-decoration: underline;
 }
 
+
 /* Larger screens: match the wireframe layout */
 
 @media (min-width: 60rem) {
@@ -543,25 +563,22 @@ input:not([type="checkbox"]):not([type="radio"]) {
   }
 
   .site-header nav.navigation-ready .nav-links,
-  .site-header nav.navigation-ready
-  .menu-toggle[aria-expanded="true"] + .nav-links {
+  .site-header nav.navigation-ready .menu-toggle[aria-expanded="true"]+.nav-links {
     display: flex;
     flex-direction: row;
     animation: none;
   }
 
-  .site-header nav.navigation-ready .nav-links li + li {
+  .site-header nav.navigation-ready .nav-links li+li {
     border-top: 0;
     border-left: 1px solid var(--border);
   }
 
-  .site-header nav.navigation-ready
-  .nav-links > li:first-child > a {
+  .site-header nav.navigation-ready .nav-links>li:first-child>a {
     border-radius: 3px 0 0 3px;
   }
 
-  .site-header nav.navigation-ready
-  .nav-links > li:last-child > a {
+  .site-header nav.navigation-ready .nav-links>li:last-child>a {
     border-radius: 0 3px 3px 0;
   }
 

@@ -1,23 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>StudySpace | Session Planner</title>
 
-  <meta
-    name="description"
-    content="Plan an individual or group study session: choose a location, pick a date, time and duration, and add optional notes."
-  >
+  <meta name="description"
+    content="Plan an individual or group study session: choose a location, pick a date, time and duration, and add optional notes.">
   <meta name="author" content="Sebastian Lopez and April Ferris">
   <meta name="theme-color" content="#183b35">
 
   <meta property="og:title" content="StudySpace | Session Planner">
-  <meta
-    property="og:description"
-    content="Choose a study spot and plan your next study session."
-  >
+  <meta property="og:description" content="Choose a study spot and plan your next study session.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StudySpace">
 
@@ -36,32 +32,21 @@
       <a class="logo" href="index.html">StudySpace</a>
 
       <nav aria-label="Main navigation">
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="main-navigation"
-            hidden
-          >
-            Menu
-          </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" hidden>
+          Menu
+        </button>
 
-          <ul class="nav-links" id="main-navigation">
+        <ul class="nav-links" id="main-navigation">
           <li>
             <a href="index.html">Home</a>
           </li>
           <li class="nav-photo">
-            <img
-              src="images/study-session-700.webp"
+            <img src="images/study-session-700.webp"
               srcset="images/study-session-400.webp 400w, images/study-session-700.webp 700w"
-              sizes="(min-width: 60rem) 240px, calc(100vw - 4.5rem)"
-              alt=""
-              width="120"
-              height="70"
-            >
+              sizes="(min-width: 60rem) 240px, calc(100vw - 4.5rem)" alt="" width="120" height="70">
           </li>
           <li>
-            <a href="session-planner.html" aria-current="page">Session</a>
+            <a href="session-planner.html" aria-current="page">Plan Session</a>
           </li>
         </ul>
       </nav>
@@ -77,16 +62,10 @@
           </p>
         </div>
 
-        <img
-          class="hero-image"
-          src="images/sessions-960.webp"
+        <img class="hero-image" src="images/sessions-960.webp"
           srcset="images/sessions-480.webp 480w, images/sessions-640.webp 640w, images/sessions-960.webp 960w"
-          sizes="(min-width: 60rem) 460px, calc(100vw - 4.5rem)"
-          fetchpriority="high"
-          alt="Student studying at a table"
-          width="600"
-          height="400"
-        >
+          sizes="(min-width: 60rem) 460px, calc(100vw - 4.5rem)" fetchpriority="high" alt="Student studying at a table"
+          width="600" height="400">
       </section>
 
       <form id="session-form" class="planner-panels" novalidate>
@@ -95,42 +74,21 @@
 
           <div class="form-field">
             <label for="student-name">Full Name <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="text"
-              id="student-name"
-              name="student_name"
-              autocomplete="name"
-              maxlength="100"
-              required
-              aria-describedby="student_name-error"
-            >
+            <input type="text" id="student-name" name="student_name" autocomplete="name" maxlength="100" required
+              aria-describedby="student_name-error">
             <p class="field-error" id="student_name-error"></p>
           </div>
 
           <div class="form-field">
             <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autocomplete="email"
-              required
-              aria-describedby="email-error"
-            >
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
             <p class="field-error" id="email-error"></p>
           </div>
 
           <div class="form-field">
             <label for="student-id">Student ID <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="text"
-              id="student-id"
-              name="student_id"
-              inputmode="numeric"
-              maxlength="20"
-              required
-              aria-describedby="student_id-error"
-            >
+            <input type="text" id="student-id" name="student_id" inputmode="numeric" maxlength="20" required
+              aria-describedby="student_id-error">
             <p class="field-error" id="student_id-error"></p>
           </div>
 
@@ -141,12 +99,7 @@
           <h2 id="details-heading">Session Details</h2>
 
           <!-- These filters have no name, so they are not sent with the session. -->
-          <fieldset
-            class="location-filters"
-            id="location-filters"
-            aria-describedby="location-filter-status"
-            disabled
-          >
+          <fieldset class="location-filters" id="location-filters" aria-describedby="location-filter-status" disabled>
             <legend>Narrow the location list</legend>
 
             <div class="checkbox-group">
@@ -167,22 +120,12 @@
               <option value="collaborative">Collaborative</option>
             </select>
 
-            <p
-              class="field-hint"
-              id="location-filter-status"
-              role="status"
-              aria-live="polite"
-            ></p>
+            <p class="field-hint" id="location-filter-status" role="status" aria-live="polite"></p>
           </fieldset>
 
           <div class="form-field">
             <label for="location">Location <span class="required" aria-hidden="true">*</span></label>
-            <select
-              id="location"
-              name="location_id"
-              required
-              aria-describedby="location-hours location_id-error"
-            >
+            <select id="location" name="location_id" required aria-describedby="location-hours location_id-error">
               <option value="">Loading locations…</option>
             </select>
             <p class="field-hint" id="location-hours"></p>
@@ -194,36 +137,19 @@
 
           <div class="form-field">
             <label for="date">Date <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="date"
-              id="date"
-              name="date"
-              required
-              aria-describedby="date-error"
-            >
+            <input type="date" id="date" name="date" required aria-describedby="date-error">
             <p class="field-error" id="date-error"></p>
           </div>
 
           <div class="form-field">
             <label for="start-time">Start Time <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="time"
-              id="start-time"
-              name="start_time"
-              required
-              aria-describedby="start_time-error"
-            >
+            <input type="time" id="start-time" name="start_time" required aria-describedby="start_time-error">
             <p class="field-error" id="start_time-error"></p>
           </div>
 
           <div class="form-field">
             <label for="duration">Duration <span class="required" aria-hidden="true">*</span></label>
-            <select
-              id="duration"
-              name="duration_minutes"
-              required
-              aria-describedby="duration_minutes-error"
-            >
+            <select id="duration" name="duration_minutes" required aria-describedby="duration_minutes-error">
               <option value="">Choose a duration</option>
               <option value="30">30 minutes</option>
               <option value="60">1 hour</option>
@@ -251,14 +177,7 @@
 
           <div class="form-field" id="group-size-field" hidden>
             <label for="group-size">Group size <span class="required" aria-hidden="true">*</span></label>
-            <input
-              type="number"
-              id="group-size"
-              name="group_size"
-              min="2"
-              step="1"
-              aria-describedby="group_size-error"
-            >
+            <input type="number" id="group-size" name="group_size" min="2" step="1" aria-describedby="group_size-error">
             <p class="field-error" id="group_size-error"></p>
           </div>
         </section>
@@ -268,13 +187,8 @@
 
           <div class="form-field">
             <label for="notes">Optional notes</label>
-            <textarea
-              id="notes"
-              name="notes"
-              maxlength="500"
-              rows="6"
-              aria-describedby="notes-hint notes-error"
-            ></textarea>
+            <textarea id="notes" name="notes" maxlength="500" rows="6"
+              aria-describedby="notes-hint notes-error"></textarea>
             <p class="field-hint" id="notes-hint">Up to 500 characters.</p>
             <p class="field-error" id="notes-error"></p>
           </div>
@@ -285,11 +199,7 @@
         </section>
       </form>
 
-      <dialog
-        id="confirmation"
-        class="confirmation"
-        aria-labelledby="confirmation-heading"
-      >
+      <dialog id="confirmation" class="confirmation" aria-labelledby="confirmation-heading">
         <div class="confirmation-content">
           <h2 id="confirmation-heading" tabindex="-1">Session Confirmation</h2>
 
@@ -311,30 +221,24 @@
     </main>
 
     <footer class="site-footer">
-        <div class="footer-identity">
-          <img
-            class="footer-logo"
-            src="images/sp-logo-120.webp"
-            loading="lazy"
-            alt=""
-            width="60"
-            height="60"
-          >
+      <div class="footer-identity">
+        <img class="footer-logo" src="images/sp-logo-120.webp" loading="lazy" alt="" width="60" height="60">
 
-          <div class="footer-info">
-            <p>StudySpace | WDD 231 Team Project</p>
-            <p>April Ferris and Sebastian Lopez @ 2026</p>
-          </div>
+        <div class="footer-info">
+          <p>StudySpace | WDD 231 Team Project</p>
+          <p>April Ferris and Sebastian Lopez @ 2026</p>
         </div>
+      </div>
 
-        <nav aria-label="Social media">
-          <ul class="social-links">
-            <li><a href="https://www.facebook.com/">Facebook</a></li>
-            <li><a href="https://www.instagram.com/">Instagram</a></li>
-            <li><a href="https://x.com/">X / Twitter</a></li>
-          </ul>
-        </nav>
+      <nav aria-label="Social media">
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com/">Facebook</a></li>
+          <li><a href="https://www.instagram.com/">Instagram</a></li>
+          <li><a href="https://x.com/">X / Twitter</a></li>
+        </ul>
+      </nav>
     </footer>
   </div>
 </body>
+
 </html>
